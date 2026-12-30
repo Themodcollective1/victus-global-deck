@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victus Global | Digital Asset &amp; Investment Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       Victus Global Presentation Deck
+       Built with Power Design (20 slide rules + Rule #21 brand logo ON)
+       Mode: Presenter (16:9 fixed 1920x1080 logical canvas, scaled cleanly)
+       Spacing grid: 8pt (8, 16, 24, 32, 48, 64, 96, 128)
+       Type scale (6 sizes max across deck, <=4 per slide):
+         18px caption | 24px body | 32px sub | 48px h2 | 72px h1 | 112px giant
+       ===================================================================== */
+
+    :root {
+      /* Brand Palette */
+      --bg-light: #FFFFFF;
+      --bg-dark: #000202;
+      --surface-light: #F3F5F5;
+      --surface-dark: #0A1615;
+      --ink-light: #000202;
+      --ink-light-muted: #3F4A4A;
+      --ink-dark: #F6F6F6;
+      --ink-dark-muted: #B8C7C7;
+      --border-light: #D7DFDF;
+      --border-dark: rgba(255, 255, 255, 0.14);
+
+      /* Single Accent Tokens (one per slide) */
+      --accent-on-light: #106A6A; /* ~6.3:1 on #FFFFFF */
+      --accent-on-dark: #00DACB;  /* ~12.1:1 on #000202 */
+
+      /* Font System (single geometric sans superfamily) */
+      --font: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+      /* Modular Type Scale (strictly 6 sizes) */
+      --fs-caption: 18px;
+      --fs-body: 24px;
+      --fs-sub: 32px;
+      --fs-h2: 48px;
+      --fs-h1: 72px;
+      --fs-giant: 112px;
+
+      /* Spacing Scale (8pt grid) */
+      --s-1: 8px;
+      --s-2: 16px;
+      --s-3: 24px;
+      --s-4: 32px;
+      --s-6: 48px;
+      --s-8: 64px;
+      --s-12: 96px;
+      --s-16: 128px;
+
+      /* Radii */
+      --r-card: 8px;
+      --r-pill: 32px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 240ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070A0A;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    /* Viewport Stage */
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070A0A;
+    }
+
+    .deck {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    /* Individual Slide */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      padding: var(--s-12) var(--s-12) var(--s-8) var(--s-12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    /* Themes */
+    .slide--dark {
+      background: var(--bg-dark);
+      color: var(--ink-dark);
+      --muted: var(--ink-dark-muted);
+      --border: var(--border-dark);
+      --accent: var(--accent-on-dark);
+      --surface: var(--surface-dark);
+    }
+
+    .slide--light {
+      background: var(--bg-light);
+      color: var(--ink-light);
+      --muted: var(--ink-light-muted);
+      --border: var(--border-light);
+      --accent: var(--accent-on-light);
+      --surface: var(--surface-light);
+    }
+
+    /* Architectural emerald-teal glass fins (echoes victusglobal.com hero) */
+    .hero-fins {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hero-fins .fin {
+      position: absolute;
+      top: -160px;
+      width: 360px;
+      height: 1400px;
+      border-left: 1px solid rgba(0, 218, 203, 0.18);
+      border-top: 1px solid rgba(0, 218, 203, 0.12);
+      border-radius: 16px 0 0 0;
+      background: linear-gradient(155deg, rgba(16, 106, 106, 0.34) 0%, rgba(6, 40, 38, 0.18) 38%, rgba(0, 2, 2, 0.0) 78%);
+      transform: skewY(-18deg);
+    }
+
+    .hero-fins .fin:nth-child(1) { right: -120px; top: 80px; opacity: 0.95; }
+    .hero-fins .fin:nth-child(2) { right: 160px; top: -40px; opacity: 0.72; }
+    .hero-fins .fin:nth-child(3) { right: 440px; top: -180px; opacity: 0.48; }
+    .hero-fins .fin:nth-child(4) { right: 720px; top: -320px; opacity: 0.28; }
+
+    .hero-fins--closing .fin:nth-child(1) { right: -140px; top: 140px; opacity: 0.75; }
+    .hero-fins--closing .fin:nth-child(2) { right: 180px; top: -20px; opacity: 0.45; }
+    .hero-fins--closing .fin:nth-child(3) { right: 500px; top: -180px; opacity: 0.24; }
+    .hero-fins--closing .fin:nth-child(4) { display: none; }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 2, 2, 0.96) 0%, rgba(0, 2, 2, 0.88) 46%, rgba(0, 2, 2, 0.28) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Slide Layers */
+    .slide-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .slide-body--center {
+      justify-content: center;
+    }
+
+    .slide-body--spread {
+      justify-content: space-between;
+      padding-bottom: var(--s-6);
+    }
+
+    /* 12-Column Grid (32px gutter) */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--s-4);
+      width: 100%;
+    }
+
+    .col-3 { grid-column: span 3; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    .col-10 { grid-column: span 10; }
+    .col-12 { grid-column: span 12; }
+
+    /* Typography */
+    .eyebrow {
+      font-size: var(--fs-caption);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--s-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .h1 {
+      font-size: var(--fs-h1);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+
+    .h2 {
+      font-size: var(--fs-h2);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 26ch;
+    }
+
+    .sub {
+      font-size: var(--fs-sub);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .body {
+      font-size: var(--fs-body);
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .caption {
+      font-size: var(--fs-caption);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .giant {
+      font-size: var(--fs-giant);
+      font-weight: 500;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    /* Header Zone (top-left F-pattern anchor) */
+    .slide-head {
+      margin-bottom: var(--s-8);
+    }
+
+    /* Components */
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      background: #FFFFFF;
+      color: #000202;
+      font-size: var(--fs-body);
+      font-weight: 500;
+      line-height: 1;
+      padding: 20px 32px;
+      border-radius: var(--r-pill);
+      text-decoration: none;
+      margin-top: var(--s-6);
+      transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    }
+
+    .pill-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .pill-cta:focus-visible {
+      outline: 3px solid var(--accent-on-dark);
+      outline-offset: 4px;
+    }
+
+    .cta-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #000202;
+      color: #FFFFFF;
+    }
+
+    /* KPI Strip (Slide 2) */
+    .kpi-col {
+      padding-top: var(--s-4);
+      border-top: 2px solid var(--border);
+    }
+
+    .kpi-col--accent {
+      border-top-color: var(--accent);
+    }
+
+    .kpi-col .body {
+      margin-top: var(--s-2);
+    }
+
+    /* 3-Stage Cycle (Slide 3) */
+    .cycle-node {
+      padding-top: var(--s-4);
+      border-top: 2px solid var(--border);
+      position: relative;
+    }
+
+    .cycle-node--active {
+      border-top-color: var(--accent);
+    }
+
+    .cycle-step {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: var(--s-3);
+      display: block;
+    }
+
+    .cycle-node--active .cycle-step {
+      color: var(--accent);
+    }
+
+    .cycle-node .body {
+      margin-top: var(--s-2);
+    }
+
+    /* Cards (Slide 4) */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-card);
+      padding: var(--s-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 440px;
+      border-top: 3px solid transparent;
+    }
+
+    .card--accent {
+      border-top-color: var(--accent);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      color: var(--ink-light);
+      margin-bottom: var(--s-8);
+    }
+
+    .card--accent .card-icon {
+      color: var(--accent);
+    }
+
+    .card .body {
+      margin-top: var(--s-2);
+      max-width: 28ch;
+    }
+
+    /* Split Columns (Slide 5) */
+    .pillar {
+      padding-top: var(--s-6);
+      border-top: 2px solid var(--border);
+    }
+
+    .pillar--accent {
+      border-top-color: var(--accent);
+    }
+
+    .pillar-num {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: var(--s-4);
+    }
+
+    .pillar--accent .pillar-num {
+      color: var(--accent);
+    }
+
+    .pillar .body {
+      margin-top: var(--s-3);
+      max-width: 34ch;
+    }
+
+    /* Dark Feature Pillars (Slide 6: BloxFi) */
+    .dark-rail {
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border);
+    }
+
+    .dark-rail--accent {
+      border-top: 2px solid var(--accent);
+    }
+
+    .dark-rail .body {
+      margin-top: var(--s-2);
+      max-width: 26ch;
+    }
+
+    /* Hubs List (Slide 8) */
+    .hub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--s-4) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hub-row:first-child {
+      border-top: 1px solid var(--border);
+    }
+
+    .hub-tag {
+      font-size: var(--fs-caption);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hub-row--primary .hub-tag {
+      color: var(--accent);
+    }
+
+    .partner-grid {
+      margin-top: var(--s-6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-2) var(--s-4);
+    }
+
+    .partner-name {
+      font-size: var(--fs-caption);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Quote Slide (Slide 9) */
+    .quote-mark {
+      font-size: var(--fs-giant);
+      font-weight: 600;
+      line-height: 0.65;
+      color: var(--accent);
+      margin-bottom: var(--s-3);
+      display: block;
+    }
+
+    .quote-text {
+      font-size: var(--fs-h2);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      max-width: 34ch;
+    }
+
+    .quote-meta {
+      margin-top: var(--s-6);
+      padding-top: var(--s-3);
+      border-top: 1px solid var(--border);
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--s-2);
+    }
+
+    /* Persistent Footer Bar (Rule #21: brand logo bottom-left on EVERY slide) */
+    .slide-foot {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 40px;
+      margin-top: var(--s-6);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      color: var(--accent);
+    }
+
+    .slide--dark .brand-logo {
+      color: #FFFFFF;
+    }
+
+    .slide--light .brand-logo {
+      color: #106A6A;
+    }
+
+    .brand-logo svg {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .foot-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-3);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      opacity: 0.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Minimal Floating Navigation Controls (screen only) */
+    .deck-controls {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(10, 14, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      opacity: 0.45;
+      transition: opacity 200ms var(--ease);
+    }
+
+    .deck-controls:hover,
+    .deck-controls:focus-within {
+      opacity: 1;
+    }
+
+    .ctrl-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 160ms var(--ease);
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .ctrl-btn:focus-visible {
+      outline: 2px solid var(--accent-on-dark);
+      outline-offset: 2px;
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .ctrl-count {
+      min-width: 56px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* Progress Hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent-on-dark);
+      z-index: 60;
+      transition: width var(--dur) var(--ease);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .pill-cta, .progress-bar, .deck-controls {
+        transition: none !important;
+      }
+      .slide {
+        transform: none !important;
+      }
+    }
+
+    /* Print / PDF Export */
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #FFFFFF;
+        overflow: visible;
+        height: auto;
+      }
+      .stage {
+        position: static;
+        display: block;
+      }
+      .deck {
+        transform: none !important;
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+      }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto;
+        page-break-after: always;
+        break-after: page;
+      }
+      .deck-controls, .progress-bar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress" aria-hidden="true"></div>
+
+  <main class="stage" aria-label="Victus Global presentation deck">
+    <div class="deck" id="deck">
+
+      <!-- SLIDE 1: TITLE HERO (Dark) -->
+      <section class="slide slide--dark is-active" aria-label="Slide 1: Title">
+        <div class="hero-fins" aria-hidden="true">
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="slide-body slide-body--center">
+          <div class="grid-12">
+            <div class="col-8">
+              <span class="eyebrow">Institutional Digital Assets</span>
+              <h1 class="h1">Digital Asset &amp; Investment Solutions</h1>
+              <p class="body" style="margin-top: var(--s-4);">
+                Seamless liquidity and tailored capital for digital asset growth.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">01 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 2: SCALE BY THE NUMBERS (Light) -->
+      <section class="slide slide--light" aria-label="Slide 2: Scale">
+        <div class="slide-body slide-body--spread">
+          <div class="slide-head">
+            <span class="eyebrow">Scale</span>
+            <h2 class="h2">Built for institutional scale</h2>
+          </div>
+
+          <div class="grid-12" style="margin-bottom: var(--s-8);">
+            <div class="col-4 kpi-col">
+              <div class="giant">+150</div>
+              <p class="body">Startups and enterprises</p>
+            </div>
+            <div class="col-4 kpi-col kpi-col--accent">
+              <div class="giant accent">$1B+</div>
+              <p class="body">Market cap ecosystem</p>
+            </div>
+            <div class="col-4 kpi-col">
+              <div class="giant">365°</div>
+              <p class="body">Full asset lifecycle</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">Source: victusglobal.com &middot; 02 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3: THESIS / MODEL (Light) -->
+      <section class="slide slide--light" aria-label="Slide 3: Thesis">
+        <div class="slide-body slide-body--spread">
+          <div class="slide-head">
+            <span class="eyebrow">Approach</span>
+            <h2 class="h2">Trading, investment, and technology under one roof</h2>
+          </div>
+
+          <div class="grid-12" style="margin-bottom: var(--s-8);">
+            <div class="col-4 cycle-node">
+              <span class="cycle-step">01 &middot; CAPITAL</span>
+              <h3 class="sub">Tailored funding</h3>
+              <p class="body">Direct OTC financing and credit.</p>
+            </div>
+            <div class="col-4 cycle-node cycle-node--active">
+              <span class="cycle-step">02 &middot; LIQUIDITY</span>
+              <h3 class="sub">Deep execution</h3>
+              <p class="body">180+ markets, low volatility.</p>
+            </div>
+            <div class="col-4 cycle-node">
+              <span class="cycle-step">03 &middot; GROWTH</span>
+              <h3 class="sub">Strategic reach</h3>
+              <p class="body">Advisory, compliance, and listings.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">03 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 4: CORE SERVICES (Light, 3 Cards) -->
+      <section class="slide slide--light" aria-label="Slide 4: Core Desks">
+        <div class="slide-body">
+          <div class="slide-head">
+            <span class="eyebrow">Services &middot; Desks</span>
+            <h2 class="h2">Core capital and liquidity desks</h2>
+          </div>
+
+          <div class="grid-12">
+            <article class="col-4 card">
+              <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M8 36L36 8"/>
+                <path d="M18 8h18v18"/>
+                <path d="M8 40h32"/>
+              </svg>
+              <div>
+                <h3 class="sub">OTC Investing</h3>
+                <p class="body">Fast, tailored over-the-counter funding.</p>
+              </div>
+            </article>
+
+            <article class="col-4 card card--accent">
+              <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M6 34h8V20H6v14Z"/>
+                <path d="M20 34h8V12h-8v22Z"/>
+                <path d="M34 34h8V24h-8v10Z"/>
+                <path d="M6 40h36"/>
+              </svg>
+              <div>
+                <h3 class="sub">Market Making</h3>
+                <p class="body">Deep liquidity across 180+ markets.</p>
+              </div>
+            </article>
+
+            <article class="col-4 card">
+              <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <rect x="10" y="22" width="28" height="20" rx="2"/>
+                <path d="M16 22v-6a8 8 0 0 1 16 0v6"/>
+                <circle cx="24" cy="32" r="2"/>
+              </svg>
+              <div>
+                <h3 class="sub">Collateralised Lending</h3>
+                <p class="body">Borrow fiat without selling BTC or ETH.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">04 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 5: ECOSYSTEM SERVICES (Light, 2 Asymmetric Pillars) -->
+      <section class="slide slide--light" aria-label="Slide 5: Ecosystem Services">
+        <div class="slide-body slide-body--spread">
+          <div class="slide-head">
+            <span class="eyebrow">Services &middot; Ecosystem</span>
+            <h2 class="h2">Full-spectrum support beyond execution</h2>
+          </div>
+
+          <div class="grid-12" style="margin-bottom: var(--s-12);">
+            <div class="col-6 pillar pillar--accent">
+              <div class="pillar-num">01 &middot; ADOPTION</div>
+              <h3 class="h2" style="max-width: 14ch;">Web3 Marketing</h3>
+              <p class="body">Campaigns and community built for investor confidence.</p>
+            </div>
+            <div class="col-6 pillar">
+              <div class="pillar-num">02 &middot; STRATEGY</div>
+              <h3 class="h2" style="max-width: 14ch;">Advisory Program</h3>
+              <p class="body">Compliance, listings, and strategic partnerships.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">05 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 6: BLOXFI INFRASTRUCTURE (Dark Spotlight) -->
+      <section class="slide slide--dark" aria-label="Slide 6: BloxFi">
+        <div class="hero-fins hero-fins--closing" aria-hidden="true">
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="slide-body slide-body--spread">
+          <div class="slide-head">
+            <span class="eyebrow">Infrastructure &middot; BloxFi</span>
+            <h2 class="h1" style="max-width: 18ch;">Global fiat-crypto liquidity in one API</h2>
+            <p class="body" style="margin-top: var(--s-4);">
+              Local banking rails linked to global crypto settlement.
+            </p>
+          </div>
+
+          <div class="grid-12" style="margin-bottom: var(--s-6);">
+            <div class="col-4 dark-rail dark-rail--accent">
+              <h3 class="sub">Instant Ramps</h3>
+              <p class="body">Fiat to USDC and USDT.</p>
+            </div>
+            <div class="col-4 dark-rail">
+              <h3 class="sub">Regulated Custody</h3>
+              <p class="body">Global banking partner network.</p>
+            </div>
+            <div class="col-4 dark-rail">
+              <h3 class="sub">FX Hedging</h3>
+              <p class="body">Cross-border volatility protection.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">06 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 7: VERIFIED FOOTPRINT CHART (Light, Tufte >=80% data-ink) -->
+      <section class="slide slide--light" aria-label="Slide 7: Verified Footprint">
+        <div class="slide-body">
+          <div class="slide-head">
+            <span class="eyebrow">Track Record &middot; Since 2022</span>
+            <h2 class="h2">Victus serves 500+ clients across 180+ markets</h2>
+          </div>
+
+          <!-- Pure SVG Horizontal Bar Chart: 0 baseline, direct labels, zero chartjunk -->
+          <svg viewBox="0 0 1728 500" width="1728" height="500" role="img" aria-label="Victus Global verified footprint: 500+ happy clients, 180+ markets covered, 150+ team members, 150+ partnership connections">
+            <!-- Row 1: Happy clients (500+) - single accent -->
+            <text x="0" y="72" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="500" fill="#000202">Happy clients</text>
+            <rect x="384" y="36" width="1120" height="56" rx="4" fill="#106A6A"/>
+            <text x="1536" y="74" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="600" fill="#106A6A" style="font-variant-numeric: tabular-nums;">500+</text>
+
+            <!-- Row 2: Markets covered (180+) -->
+            <text x="0" y="192" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="500" fill="#000202">Markets covered</text>
+            <rect x="384" y="156" width="403" height="56" rx="4" fill="#1F2929"/>
+            <text x="819" y="194" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="500" fill="#000202" style="font-variant-numeric: tabular-nums;">180+</text>
+
+            <!-- Row 3: Team members (150+) -->
+            <text x="0" y="312" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="500" fill="#000202">Team members</text>
+            <rect x="384" y="276" width="336" height="56" rx="4" fill="#3F4A4A"/>
+            <text x="752" y="314" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="500" fill="#000202" style="font-variant-numeric: tabular-nums;">150+</text>
+
+            <!-- Row 4: Partnership connections (150+) -->
+            <text x="0" y="432" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="500" fill="#000202">Partner connections</text>
+            <rect x="384" y="396" width="336" height="56" rx="4" fill="#5D6B6B"/>
+            <text x="752" y="434" font-family="Space Grotesk, sans-serif" font-size="32" font-weight="500" fill="#000202" style="font-variant-numeric: tabular-nums;">150+</text>
+
+            <!-- Single functional zero baseline -->
+            <line x1="384" y1="20" x2="384" y2="468" stroke="#000202" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">Public footprint counts, victusglobal.com &middot; 07 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 8: GLOBAL PRESENCE & EXCHANGES (Light) -->
+      <section class="slide slide--light" aria-label="Slide 8: Global Presence">
+        <div class="slide-body slide-body--spread">
+          <div class="slide-head">
+            <span class="eyebrow">Global Coverage</span>
+            <h2 class="h2">Three strategic jurisdictions, connected to leading venues</h2>
+          </div>
+
+          <div class="grid-12" style="align-items: start; margin-bottom: var(--s-6);">
+            <div class="col-7">
+              <div class="hub-row hub-row--primary">
+                <span class="sub">Switzerland</span>
+                <span class="hub-tag">Europe Hub</span>
+              </div>
+              <div class="hub-row">
+                <span class="sub">British Virgin Islands</span>
+                <span class="hub-tag">Americas &amp; Fund Hub</span>
+              </div>
+              <div class="hub-row">
+                <span class="sub">United Arab Emirates</span>
+                <span class="hub-tag">MENA Hub</span>
+              </div>
+
+              <div class="partner-grid" aria-label="Exchange and ecosystem venues">
+                <span class="partner-name">Binance</span>
+                <span class="partner-name">OKX</span>
+                <span class="partner-name">Bybit</span>
+                <span class="partner-name">Coinbase</span>
+                <span class="partner-name">Kraken</span>
+                <span class="partner-name">Uniswap</span>
+                <span class="partner-name">Bitget</span>
+                <span class="partner-name">HTX</span>
+                <span class="partner-name">MEXC</span>
+                <span class="partner-name">Gate.io</span>
+                <span class="partner-name">Algorand</span>
+              </div>
+            </div>
+
+            <div class="col-5" style="padding-left: var(--s-8); border-left: 1px solid var(--border);">
+              <span class="caption" style="text-transform: uppercase; letter-spacing: 0.08em;">Community</span>
+              <div class="giant accent" style="margin-top: var(--s-2);">20K</div>
+              <p class="body" style="margin-top: var(--s-2);">Community members</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">Source: victusglobal.com &middot; 08 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 9: CLIENT QUOTE (Light, >=70% whitespace) -->
+      <section class="slide slide--light" aria-label="Slide 9: Client Perspective">
+        <div class="slide-body slide-body--center">
+          <div class="grid-12">
+            <div class="col-10">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="quote-text">
+                Victus Global has shown great professionalism. They have in-depth market knowledge and have introduced us to some very useful contacts across the industry.
+              </blockquote>
+              <div class="quote-meta">
+                <span class="body" style="color: var(--ink-light); font-weight: 600;">Richard Ells</span>
+                <span class="caption">&middot; CEO of Electroneum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">Source: victusglobal.com &middot; 09 / 10</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10: CLOSING / CTA (Dark) -->
+      <section class="slide slide--dark" aria-label="Slide 10: Contact">
+        <div class="hero-fins hero-fins--closing" aria-hidden="true">
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+          <div class="fin"></div>
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="slide-body slide-body--center">
+          <div class="grid-12">
+            <div class="col-8">
+              <span class="eyebrow">Get in Contact</span>
+              <h2 class="h1">Partner with Victus Global</h2>
+              <p class="body" style="margin-top: var(--s-3);">
+                victusglobal.com &middot; LinkedIn &middot; X (@VictusGlobal)
+              </p>
+              <a class="pill-cta" href="https://victusglobal.com/" target="_blank" rel="noopener noreferrer">
+                <span>Start a conversation</span>
+                <span class="cta-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10"/>
+                    <path d="M9 4l4 4-4 4"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-foot">
+          <span class="brand-logo" aria-label="Victus Global"></span>
+          <span class="foot-meta">10 / 10</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Navigation Controls -->
+  <nav class="deck-controls" aria-label="Slide navigation">
+    <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide" title="Previous (Left Arrow)">&larr;</button>
+    <span class="ctrl-count" id="ctrlCount" aria-live="polite">1 / 10</span>
+    <button class="ctrl-btn" id="nextBtn" aria-label="Next slide" title="Next (Right Arrow)">&rarr;</button>
+    <button class="ctrl-btn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen (F)">&#x26F6;</button>
+  </nav>
+
+  <script>
+    (function () {
+      // Inline Victus Global SVG wordmark (Rule #21: brand logo on every slide)
+      const logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="139" height="28" fill="none" viewBox="0 0 139 28" aria-hidden="true"><path fill="currentColor" d="M18.379 18.194.17.169A.099.099 0 0 1 .241 0h12.738a.1.1 0 0 1 .07.029L25.97 12.82a.1.1 0 0 0 .14 0L39.03.029a.1.1 0 0 1 .07-.029h17.37c.054 0 .099.044.099.099v9.135a.1.1 0 0 1-.1.1H42.694a.1.1 0 0 0-.07.028l-8.78 8.69a.099.099 0 0 0 .07.17h13.13a.1.1 0 0 0 .099-.099v-4.246c0-.055.044-.1.098-.1h9.23c.055 0 .1.045.1.1V27.9a.1.1 0 0 1-.1.099H42.694a.1.1 0 0 1-.07-.029l-9.82-9.72a.1.1 0 0 0-.07-.029H18.449a.1.1 0 0 1-.07-.028M71.284 5.067l1.5-4.787h3.433L72.06 11.994h-3.577L64.328.28h3.469l1.518 4.77.993 3.686zM81.082 11.994h-3.38V.28h3.38zM89.132 12.372q-2.73 0-4.463-1.694-1.735-1.695-1.735-4.508 0-2.83 1.753-4.492Q86.42 0 89.15 0q2.457 0 3.993 1.185 1.536 1.2 1.788 3.257h-3.288q-.162-.921-.795-1.415-.615-.493-1.608-.493-1.392 0-2.168.954-.76.954-.76 2.665 0 1.777.76 2.748.776.954 2.168.954 2.095 0 2.403-2.057h3.288q-.18 2.155-1.734 3.357-1.59 1.217-4.065 1.217M95.824.28h10.931v2.665h-3.758v9.049h-3.379V2.945h-3.794zM113.739 12.372q-2.655 0-4.083-1.135-1.427-1.135-1.427-3.258V.28h3.378v7.717q0 1.86 2.15 1.859 2.133 0 2.132-1.86V.28h3.379v7.7q0 2.138-1.427 3.273-1.428 1.12-4.102 1.12M126.737 12.372q-2.584 0-4.066-1.07-1.48-1.085-1.59-3.076h3.343q.126 1.678 2.385 1.678 1.97 0 1.97-1.168a.8.8 0 0 0-.362-.707q-.343-.264-1.174-.461l-2.53-.543q-3.324-.708-3.324-3.34 0-1.612 1.282-2.649Q123.955.001 126.502 0q2.44 0 3.812.987 1.374.971 1.482 2.764h-3.27q-.217-1.382-2.042-1.382-.795 0-1.265.296-.452.28-.452.757 0 .741 1.229 1.02l2.638.56q3.578.773 3.578 3.52 0 1.81-1.464 2.83t-4.011 1.02M71.102 21.222h5.42v6.4h-2.223l-.289-1.234q-.524.707-1.499 1.135-.957.428-2.222.428-2.565 0-4.263-1.695-1.698-1.662-1.698-4.458 0-2.814 1.734-4.492 1.735-1.662 4.48-1.662 2.295 0 3.793 1.037 1.518 1.037 1.915 2.846L73 19.725q-.235-.757-.85-1.152-.614-.411-1.517-.411-1.391 0-2.167.954-.759.954-.759 2.665 0 1.793.777 2.748.794.954 2.294.954 1.047 0 1.752-.494t.921-1.464h-2.348zM82.145 15.908v9.048h5.997v2.666h-9.375V15.908zM99.53 26.306Q97.742 28 94.942 28q-2.818 0-4.57-1.695-1.77-1.71-1.77-4.524 0-2.797 1.77-4.491 1.77-1.662 4.57-1.662 2.818 0 4.606 1.662 1.77 1.695 1.77 4.491 0 2.814-1.788 4.525m-6.756-1.81q.776.987 2.168.987 1.39 0 2.204-.987.794-1.004.794-2.715 0-1.695-.812-2.665-.795-.97-2.186-.97-1.39 0-2.186.97-.777.954-.777 2.665 0 1.745.795 2.715M111.817 21.222q1.065.296 1.68 1.086.614.789.614 1.842 0 1.53-1.192 2.501-1.229.97-3.27.97h-6.485V15.909h6.449q1.806 0 2.908.806 1.102.805 1.102 2.139 0 1.81-1.806 2.369m-2.728-2.896h-2.547V20.4h2.493q1.373 0 1.373-1.053a.91.91 0 0 0-.343-.74q-.343-.28-.976-.28m-2.547 6.795h2.674q.812 0 1.246-.345t.433-.938q0-.592-.415-.922-.415-.345-1.174-.345h-2.764zM128.145 27.622h-3.559l-.722-2.008h-4.336l-.722 2.008h-3.541l4.697-11.714h3.559zm-7.226-5.857-.578 1.596h2.728l-.578-1.596-.795-2.452zM133.003 15.908v9.048H139v2.666h-9.375V15.908z"/></svg>';
+      document.querySelectorAll('.brand-logo').forEach(function (el) {
+        el.innerHTML = logoSvg;
+      });
+
+      const deck = document.getElementById('deck');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const fsBtn = document.getElementById('fsBtn');
+      const ctrlCount = document.getElementById('ctrlCount');
+      const progress = document.getElementById('progress');
+
+      let current = 0;
+
+      function fitDeck() {
+        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        deck.style.transform = 'scale(' + scale + ')';
+      }
+
+      function render() {
+        slides.forEach(function (s, i) {
+          s.classList.toggle('is-active', i === current);
+          s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        ctrlCount.textContent = (current + 1) + ' / ' + slides.length;
+        progress.style.width = (((current + 1) / slides.length) * 100) + '%';
+        if (window.location.hash !== '#' + (current + 1)) {
+          history.replaceState(null, '', '#' + (current + 1));
+        }
+      }
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, index));
+        if (clamped !== current) {
+          current = clamped;
+          render();
+        }
+      }
+
+      prevBtn.addEventListener('click', function () { goTo(current - 1); });
+      nextBtn.addEventListener('click', function () { goTo(current + 1); });
+      fsBtn.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen().catch(function () {});
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(slides.length - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          fsBtn.click();
+        }
+      });
+
+      // Touch swipe navigation
+      let touchX = 0;
+      document.addEventListener('touchstart', function (e) {
+        touchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', function (e) {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) {
+          goTo(current + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      // Deep-link hash support
+      const initialHash = parseInt(window.location.hash.replace('#', ''), 10);
+      if (!isNaN(initialHash) && initialHash >= 1 && initialHash <= slides.length) {
+        current = initialHash - 1;
+      }
+
+      window.addEventListener('resize', fitDeck);
+      fitDeck();
+      render();
+    })();
+  </script>
+</body>
+</html>
