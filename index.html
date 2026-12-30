@@ -84,17 +84,21 @@
     .stage {
       position: fixed;
       inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
       background: #070A0A;
     }
 
     .deck {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 1920px;
       height: 1080px;
+      min-width: 1920px;
+      min-height: 1080px;
+      flex-shrink: 0;
       transform-origin: center center;
+      transform: translate(-50%, -50%) scale(1);
       overflow: hidden;
       background: var(--bg-dark);
     }
@@ -207,6 +211,10 @@
       grid-template-columns: repeat(12, 1fr);
       gap: var(--s-4);
       width: 100%;
+    }
+
+    .grid-12 > * {
+      min-width: 0;
     }
 
     .col-3 { grid-column: span 3; }
@@ -387,7 +395,7 @@
       padding: var(--s-6);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       min-height: 440px;
       border-top: 3px solid transparent;
     }
@@ -399,8 +407,9 @@
     .card-icon {
       width: 48px;
       height: 48px;
+      flex-shrink: 0;
       color: var(--ink-light);
-      margin-bottom: var(--s-8);
+      margin-bottom: var(--s-16);
     }
 
     .card--accent .card-icon {
@@ -567,8 +576,9 @@
     /* Minimal Floating Navigation Controls (screen only) */
     .deck-controls {
       position: fixed;
-      right: 24px;
-      bottom: 24px;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
       z-index: 50;
       display: flex;
       align-items: center;
@@ -664,6 +674,9 @@
         display: block;
       }
       .deck {
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
         transform: none !important;
         width: 1920px;
         height: auto;
@@ -1087,8 +1100,10 @@
       let current = 0;
 
       function fitDeck() {
-        const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-        deck.style.transform = 'scale(' + scale + ')';
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight;
+        const scale = Math.min(vw / 1920, vh / 1080);
+        deck.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
       }
 
       function render() {
